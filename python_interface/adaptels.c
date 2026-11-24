@@ -203,6 +203,7 @@ void createAdaptels(
     int* xvec = (int*)malloc(sizeof(int)*sz);
     int* yvec = (int*)malloc(sizeof(int)*sz);
     int* indexvec = (int*)malloc(sizeof(int)*sz);
+    int seedcap = sz;
     //vector<bool> istaken(sz,false);
     xvec[0] = width>>1; yvec[0] = height>>1;
     indexvec[0] = yvec[0]*width+xvec[0]; int indexcount = 1;
@@ -286,6 +287,13 @@ void createAdaptels(
                         {
                             if(labels[ii] < 0)//i.e. take only unlabeled pixels as new starting points
                             {
+                                if(indexcount == seedcap)//a pixel can be queued by several neighbours
+                                {
+                                    seedcap *= 2;
+                                    indexvec = (int*)realloc(indexvec, sizeof(int)*seedcap);
+                                    xvec = (int*)realloc(xvec, sizeof(int)*seedcap);
+                                    yvec = (int*)realloc(yvec, sizeof(int)*seedcap);
+                                }
                                 indexvec[indexcount] = ii;
                                 xvec[indexcount] = xx;
                                 yvec[indexcount] = yy;
